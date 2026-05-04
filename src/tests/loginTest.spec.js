@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../hooks/baseHooks');
 const { LoginPage } = require('../pages/LoginPage');
 const data = require('../test-data/loginData.json');
 const constants = require('../utils/constants');
@@ -12,7 +12,6 @@ test.describe('Authentication Module', () => {
 
       await loginPage.navigate();
       await loginPage.login(user.username, user.password);
-
       await expect(page).toHaveURL(constants.INVENTORY_URL);
     });
   }

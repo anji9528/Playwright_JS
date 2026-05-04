@@ -3,13 +3,26 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "npx playwright test",
+    "test:chromium": "npx playwright test --project=chromium",
+    "test:firefox": "npx playwright test --project=firefox",
+    "test:cross-browser": "npx playwright test --project=chromium --project=firefox",
+    "test:parallel": "npx playwright test --workers=4",
+    "test:ci": "cross-env CI=true HEADLESS=true npx playwright test",
+    "test:auth": "npx playwright test src/tests/loginTest.spec.js",
+    "test:cart": "npx playwright test src/tests/cart.spec.js",
+    "test:inventory": "npx playwright test src/tests/inventory.spec.js",
+    "report": "npx playwright show-report reports/html-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.59.1",
-    "@types/node": "^25.5.2"
+    "@types/node": "^25.5.2",
+    "allure": "^3.4.0",
+    "allure-playwright": "^3.7.1"
   }
 }

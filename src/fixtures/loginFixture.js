@@ -1,8 +1,17 @@
-const base = require('@playwright/test');
+/**
+ * Login Fixture — extends baseHooks
+ *
+ * Provides a `loggedInPage` fixture that logs in as standard_user
+ * and inherits all centralized hooks (screenshot on failure, console capture, timing).
+ *
+ * NOTE: Prefer using baseFixtures.js which provides this and more.
+ * This file is kept for backward compatibility.
+ */
+const { test: baseTest, expect } = require('../hooks/baseHooks');
 const { LoginPage } = require('../pages/LoginPage');
 const loginData = require('../test-data/loginData.json');
 
-const test = base.test.extend({
+const test = baseTest.extend({
   loggedInPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
 
@@ -18,4 +27,4 @@ const test = base.test.extend({
   },
 });
 
-module.exports = { test, expect: base.expect };
+module.exports = { test, expect };
